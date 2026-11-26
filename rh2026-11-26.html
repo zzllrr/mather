@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1700 万行 AI 代码背后的广义黎曼猜想证明，到底在讲什么？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    throwOnError: false
+  });"></script>
+<style>
+  /* Balanced · Humanities & Science Explainer · answer-first split hero · Newsreader/Noto Serif SC + Plus Jakarta Sans/Noto Sans SC + KaTeX · Crisp Gallery White (#FFFFFF) + Cobalt Accent (#1D4ED8 / #1E3A8A) · 0px radius · giant numeral m ≍ √x · open-canvas hairline strips · flow SVG + error-balance curve SVG with KaTeX foreignObject labels */
+
+  :root {
+    --paper: #FFFFFF;
+    --ink: #111315;
+    --ink2: #2C3138;
+    --mute: #525866;
+    --hair: #E2E5EA;
+    --accent: #2563EB;
+    --accent-text: #1E3A8A;
+    --accent-2: #0D9488;
+    --accent-2-text: #115E59;
+    --band: #F6F8FB;
+    --serif: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    --mono: 'Google Sans Code', ui-monospace, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16.5px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    padding: 68px clamp(24px, 10.4vw, 112px) 96px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .col-12 { grid-column: 1 / -1; }
+  .col-4-left { grid-column: 1 / span 4; }
+  .col-8-right { grid-column: 5 / -1; }
+  .col-7-left { grid-column: 1 / span 7; }
+  .col-5-right { grid-column: 8 / -1; }
+
+  .measure { max-width: 68ch; }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(40px, 5.2vw, 72px);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+
+  .deck {
+    font-family: var(--sans);
+    font-size: clamp(18px, 1.8vw, 21px);
+    line-height: 1.55;
+    color: var(--mute);
+    margin: 0 0 36px;
+    max-width: 60ch;
+  }
+
+  .hero-verdict {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--hair);
+    padding: 28px 0 32px;
+    margin-bottom: 16px;
+  }
+
+  .verdict-lead {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+
+  .verdict-sub {
+    font-size: 16px;
+    color: var(--ink2);
+    margin: 0;
+    max-width: 68ch;
+  }
+
+  .sec {
+    margin-top: 88px;
+  }
+
+  .sec-rule {
+    border-top: 1px solid var(--hair);
+    padding-top: 40px;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--accent-text);
+    margin: 0 0 10px;
+  }
+
+  p {
+    margin: 0 0 18px;
+    color: var(--ink2);
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* KaTeX typography tuning */
+  .katex {
+    font-size: 1.04em;
+    color: inherit;
+  }
+
+  .katex-display {
+    margin: 22px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .katex-display > .katex {
+    font-size: 1.15em;
+  }
+
+  /* SVG foreignObject KaTeX labels */
+  .fo-card {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--sans);
+    line-height: 1.45;
+    padding: 8px;
+  }
+
+  .fo-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .fo-card-sub {
+    font-size: 12.5px;
+    color: var(--mute);
+  }
+
+  .fo-lbl {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .fo-tick {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--mute);
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .fo-sub {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--mute);
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  /* Open multi-column strip */
+  .strip-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    border-top: 1px solid var(--hair);
+    padding-top: 28px;
+    margin-top: 32px;
+  }
+
+  /* Emphasis numeral */
+  .emphasis-block {
+    padding: 8px 0 8px 24px;
+    border-left: 2px solid var(--accent);
+  }
+
+  .giant-num {
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1.15;
+    color: var(--accent-text);
+    margin: 0 0 12px;
+  }
+
+  .giant-num .katex {
+    color: var(--accent-text);
+  }
+
+  .num-caption {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--mute);
+    margin: 0;
+  }
+
+  /* Pull quote */
+  blockquote.pull {
+    margin: 0;
+    padding: 36px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(24px, 2.8vw, 34px);
+    line-height: 1.38;
+    color: var(--ink);
+  }
+
+  blockquote.pull cite {
+    display: block;
+    margin-top: 14px;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 14px;
+    color: var(--mute);
+  }
+
+  /* Full-bleed band (max 1) */
+  .band {
+    margin-top: 88px;
+    margin-left: calc(-1 * clamp(24px, 10.4vw, 112px));
+    margin-right: calc(-1 * clamp(24px, 10.4vw, 112px));
+    padding: 64px clamp(24px, 10.4vw, 112px);
+    background: var(--band);
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+  }
+
+  /* Figures & SVG */
+  figure {
+    margin: 36px 0 0;
+    padding: 0;
+  }
+
+  figure .fig-title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+
+  figcaption {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--mute);
+    margin-top: 10px;
+  }
+
+  /* Open Tables (max 3) */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  th {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+    color: var(--mute);
+    padding: 10px 16px 10px 0;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  td {
+    padding: 14px 16px 14px 0;
+    border-bottom: 1px solid var(--hair);
+    vertical-align: top;
+    color: var(--ink2);
+  }
+
+  td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* Clean lists */
+  ol.steps {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+    counter-reset: step;
+  }
+
+  ol.steps li {
+    position: relative;
+    padding: 16px 0 16px 40px;
+    border-bottom: 1px solid var(--hair);
+    counter-increment: step;
+    color: var(--ink2);
+  }
+
+  ol.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent-text);
+    font-weight: 500;
+  }
+
+  @media (max-width: 860px) {
+    .col-4-left, .col-8-right, .col-7-left, .col-5-right {
+      grid-column: 1 / -1;
+    }
+    .strip-3 {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .emphasis-block {
+      margin-top: 28px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main class="grid">
+
+  <!-- Headline & Deck -->
+  <header class="col-12">
+    <h1>1700 万行 AI 代码背后的广义黎曼猜想证明，到底在讲什么？</h1>
+    <p class="deck">这份面向非数学专业读者的通俗导读，将 Robin Zhang 的 76 页技术笔记翻译成直观比喻与清晰主线，带你读懂 2026 年 11 月数学界这场 AI 证明风暴的核心思路。</p>
+  </header>
+
+  <!-- Answer-First Verdict -->
+  <section class="col-12 hero-verdict">
+    <p class="verdict-lead">一句话看懂核心思路：它不直接去“大海捞针”般寻找 $L$-函数的零点，而是把问题反过来——先证明只要素数幂的和在特定大区间里不超过一个上界，临界带外就不可能有零点；接着用一套层层加码的“几何放大器”，把零散素数规律转化为可测量的几何体积与同余分母，最后在两个相互打架的误差之间取平衡，恰好算出 $\frac{1}{2}$ 这个临界指数。</p>
+    <p class="verdict-sub">2026 年 11 月 20 日，数学家 Levent Alpöge 宣布借助 Claude 完成了狄利克雷 $L$-函数广义黎曼猜想（GRH）的形式化证明，但原始代码高达 1,700 万行 Lean 代码，人类根本无法直接通读。本文依据两天后 Robin Zhang 用 GPT 6 Pro 辅助整理并改写的初步报告，用大白话拆解其中的来龙去脉与六步逻辑。</p>
+  </section>
+
+  <!-- Section 1: Background -->
+  <section class="col-12 sec sec-rule">
+    <div class="grid" style="padding:0;">
+      <div class="col-4-left">
+        <h2>为什么会有这份 76 页的“AI 翻译笔记”？</h2>
+      </div>
+      <div class="col-8-right measure">
+        <p>这场震动数学界的事件始于 2026 年 11 月 20 日。当天，Levent Alpöge 公布了他与 Claude 模型合作完成的广义黎曼猜想拟议证明。令人望而生畏的是它的体量：<strong>1,700 万行 Lean 形式化代码</strong>，外加一份作者选择暂不公开的、超过 25 万页的 AI 生成文本。</p>
+        <p>令人惊叹的是，仅仅过了一天，Lean 与 Mathlib 开源社区就用独立的验证内核跑通了全部代码，确认形式化推理本身无懈可击，且所用数学定义与标准教材一致。但“机器验证通过”不等于“人类看懂了”。Robin Zhang 认为数学是一个依赖前人馈赠的“礼物经济”——如果没人知道证明里用到了哪些数学家的思想，这份成果就无法真正属于人类共同体。于是他用 GPT 6 Pro 反向消化 Lean 代码、追索历史文献，再由自己改写梳理出这份笔记。</p>
+      </div>
+    </div>
+
+    <div class="col-12" style="margin-top:24px;">
+      <table>
+        <thead>
+          <tr>
+            <th>时间</th>
+            <th>关键事件与产出</th>
+            <th>对读者的意义</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026-11-20</td>
+            <td>Alpöge 公布 Claude 辅助完成的 GRH 证明（1,700 万行 Lean 代码）</td>
+            <td>体量远超人类阅读极限，急需“人类可读版”路线图</td>
+          </tr>
+          <tr>
+            <td>2026-11-20</td>
+            <td>Masullo 发布历时近 12 年的纯人工 GRH 拟议证明草稿</td>
+            <td>同日公开，作为人类传统长篇论文的对照，无需 AI 反向考古</td>
+          </tr>
+          <tr>
+            <td>2026-11-21</td>
+            <td>Lean 与 Mathlib 社区用独立内核完成形式化验证</td>
+            <td>确认代码逻辑与标准数学定义一致，把焦点转向“理解新思想”</td>
+          </tr>
+          <tr>
+            <td>2026-11-22</td>
+            <td>Robin Zhang 发布 76 页初步报告（GRH note.pdf）</td>
+            <td>首次梳理出证明的六步主干与上百篇历史文献的源流谱系</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 2: Problem & Section 2 -->
+  <section class="col-12 sec sec-rule">
+    <div class="measure">
+      <h2>第一步：不用全盘掌控，只要在“孤立窗口”里用聚光灯照出矛盾</h2>
+      <p><strong>广义黎曼猜想（GRH）在问什么？</strong> 素数（$2, 3, 5, 7, 11\dots$）看似杂乱无章，但 19 世纪的狄利克雷和黎曼发现，素数分布的节奏隐藏在一类叫 <strong>$L$-函数</strong> $L(s, \chi)$ 的复变函数“零点”位置里。广义黎曼猜想断言：在临界带 $0 &lt; \operatorname{Re}(s) &lt; 1$ 内，所有这些控制素数的关键零点，都整齐地排在实部等于 $\operatorname{Re}(s) = \frac{1}{2}$ 的那条直线上。</p>
+      <p>要证明这一点，常规思路是去统计“素数幂的加权和”（文章记为 $\mathcal{G}_\psi(x)$），如果它满足如下增长上界，零点就只能乖乖待在 $\frac{1}{2}$ 线上：</p>
+      $$\mathcal{G}_\psi(x) \le x^{1/2 + \eta} \qquad \bigl(x \in [Y, Y^{3/2}]\bigr)$$
+      <p>但 Alpöge 的方法有个天然局限：它<strong>只能在一些互不相连的极大区间 $[Y, Y^{3/2}]$ 上给出一个“单侧上界”</strong>（只管它不往上冲，不管它往下掉多深，区间外也管不着）。</p>
+      <p><strong>第 2 节的巧妙解法（聚光灯技巧）：</strong> 作者把素数幂和做一次 Mellin / Laplace 积分变换 $F(s)$，然后<strong>求非常高阶的导数</strong>。求导会带来一个 $\frac{u^k}{k!}$ 的权重因子，它在形状上是一个高度集中的钟形曲线（Gamma 密度），就像一束强力聚光灯，把积分 $99.9\%$ 的能量都死死锁在那个已知成立的区间 $[Y, Y^{3/2}]$ 里，区间外的杂音被压到微不足道。与此同时，如果临界线右边真藏着一个“叛逆零点” $\rho$，它就会在变换里制造一个极点；随着求导阶数 $k$ 升高，极点会引发剧烈的指数级爆炸，最终与聚光灯照出来的上界直接冲突。再用函数方程对称性一翻，临界线左边（$\operatorname{Re}(s) &lt; \frac{1}{2}$）的零点也一并被排除。</p>
+    </div>
+
+    <figure class="col-12">
+      <div class="fig-title">整篇证明把“找零点”转化为四层递进的几何与算术误差控制</div>
+      <svg viewBox="0 0 680 180" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <style>
+          .s-box { fill: #F6F8FB; stroke: #D0D7E2; stroke-width: 1; }
+          .s-focal { fill: #EFF6FF; stroke: #2563EB; stroke-width: 1.5; }
+          .s-line { fill: none; stroke: #111315; stroke-width: 1.4; stroke-dasharray: 2 4; marker-end: url(#c-arrow); }
+        </style>
+        <defs>
+          <marker id="c-arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+            <path d="M 2.5 1.5 L 7.5 5 L 2.5 8.5" fill="none" stroke="#111315" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <rect class="s-box" x="12" y="34" width="144" height="104" rx="16"/>
+        <foreignObject x="12" y="34" width="144" height="104">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="fo-card">
+            <div class="fo-card-title">1. 零点变和式</div>
+            <div class="fo-card-sub">高阶导数聚光灯<br/>锁定单区间上界</div>
+          </div>
+        </foreignObject>
+
+        <line class="s-line" x1="162" y1="86" x2="180" y2="86"/>
+
+        <rect class="s-box" x="186" y="34" width="144" height="104" rx="16"/>
+        <foreignObject x="186" y="34" width="144" height="104">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="fo-card">
+            <div class="fo-card-title">2. 特征正交筛选</div>
+            <div class="fo-card-sub">把素数幂条件<br/>转为整除性加权</div>
+          </div>
+        </foreignObject>
+
+        <line class="s-line" x1="336" y1="86" x2="354" y2="86"/>
+
+        <rect class="s-box" x="360" y="34" width="144" height="104" rx="16"/>
+        <foreignObject x="360" y="34" width="144" height="104">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="fo-card">
+            <div class="fo-card-title">3. 几何与上同调</div>
+            <div class="fo-card-sub">Theta 提升放大<br/>Arakelov 控体积</div>
+          </div>
+        </foreignObject>
+
+        <line class="s-line" x1="510" y1="86" x2="528" y2="86"/>
+
+        <rect class="s-focal" x="534" y="34" width="134" height="104" rx="16"/>
+        <foreignObject x="534" y="34" width="134" height="104">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="fo-card">
+            <div class="fo-card-title">4. 参数平衡</div>
+            <div class="fo-card-sub">取 $m \asymp \sqrt{x}$<br/>导出 $x^{1/2+\eta}$</div>
+          </div>
+        </foreignObject>
+      </svg>
+      <figcaption>图 1：第 2–6 节的逻辑接力。真正最重型的代数几何与数论工具全集中在第 3 步，目的只是为了给第 1 步提供单区间上界。</figcaption>
+    </figure>
+  </section>
+
+  <!-- Section 3 & 4: Automorphic Periods, Theta Lifts, Arakelov -->
+  <section class="col-12 sec sec-rule">
+    <div class="measure">
+      <h2>第二步：把“素数秘密”装进高维几何的“天平”里（第 3–4 节）</h2>
+      <p>既然只剩下一个单侧上界要证明，怎么把抽象的素数幂和变成能算、能估的东西？第 3 节和第 4 节动用了当代数论最豪华的武器库，核心直觉其实是一杆<strong>“天平”</strong>（Artin–Whaples 乘积公式）：对于任何一个代数数 $z \in K^\times$，如果它能被很多素数整除（有限赋值大），那它作为普通复数的绝对值就不可能太小；反过来，<strong>只要限制住它的实数/复数大小，就能给它的素数整除性封顶</strong>。</p>
+    </div>
+
+    <div class="strip-3">
+      <div>
+        <h3>1. 特征“筛子”（第 3 节）</h3>
+        <p>利用伽罗瓦群 $\operatorname{Gal}(E/\mathbb{Q})$ 里的特征正交性，把素数幂满足的算术条件精确翻译成代数数“周期”的素数整除性。同时巧妙挑出两个尺度：少数核心位置让自变量落在目标 $x$ 附近，其余位置拉到 $\gg \exp(x^{\varepsilon/3})$，用已知无零点区域直接压平。</p>
+      </div>
+      <div>
+        <h3>2. Theta 提升“盖章机”（§4.1）</h3>
+        <p>单次算出的整除性太弱，压不住误差。于是作者把自守周期连续做 $m$ 次 <strong>Theta 提升</strong>，借助 Kudla 跷跷板恒等式反复传递。就像拿着印章连盖 $m$ 次，把素数整除性的有利信号整整放大了 $m$ 倍。</p>
+      </div>
+      <div>
+        <h3>3. Arakelov 几何“称重”（§4.3–4.5）</h3>
+        <p>信号放大 $m$ 倍后，天平另一端（实数大小与空间维数）也会膨胀。作者把自守形式变成阿贝尔簇模空间上的几何截面，用 Arakelov 算术自交数、Harder–Narasimhan 斜率滤过和紧框架理论精确称出整格体积，并惊人地让主项与第 3 节减去的主项 $\mathcal{M}_{\mathrm{tot}}$ 完美抵消。</p>
+      </div>
+    </div>
+
+    <div class="measure" style="margin-top:32px;">
+      <p>这里还有一个非常聪明的组合小技巧（§4.6）：挑选参与整除性统计的复位集合 $T_2$ 时，点太少信号不够，点太多又容易在 Frobenius 轨道的短片段里“堵车”导致局部损失激增。作者直接借用了加性组合学里 <strong>Behrend 构造无三项等差数列集合</strong> 的方法，在保证点足够多的同时，让任何短轨道片段里最多只出现两个点，彻底避免了“堵车”。</p>
+    </div>
+  </section>
+
+  <!-- Section 5: Galois Cohomology -->
+  <section class="col-12 sec sec-rule">
+    <div class="grid" style="padding:0;">
+      <div class="col-4-left">
+        <h2>第三步：用伽罗瓦上同调管住“切蛋糕的碎屑”（第 5 节）</h2>
+      </div>
+      <div class="col-8-right measure">
+        <p>前面计算自守周期的范数公式，需要把庞大的自守形式空间拆成一个个单独的 Hecke 特征空间。但在整数格子里做投影切割，就像<strong>按斜线去切一块方格蛋糕——切面在实数空间里很整齐，落在整数网格上却会产生大量“分数分母”（碎屑）</strong>，这些分母会吃掉好不容易攒起来的素数整除性。</p>
+        <p>第 5 节花了十几页的硬核篇幅来给这些“分母”封顶。核心思路是把投影分母的尺度，转化为衡量不同 Hecke 特征值在模素数下发生“同余碰撞”的程度，再通过 Langlands 纲领附着的伽罗瓦表示（第 4.2 节），把它们变成一类叫 <strong>Tate–Shafarevich 群</strong> $\mathcal{S}_\ell(E, j)$ 的上同调群大小。</p>
+        <p>为了控制这个群的阶，证明采取了“分而治之”的策略：</p>
+        <ol class="steps">
+          <li><strong>按复共轭劈成两半：</strong> 一半（负特征空间）用分圆域里的 Stickelberger 元与广义 Bernoulli 数 $B_{j+1,\chi_\eta}$ 直接算清；另一半（正特征空间）则动用 $\mathrm{U}(3)$ 与 $\mathrm{GSp}_4$ 上的自守形式、Wiles–Taylor 式的伽罗瓦形变理论，以及 Kato 欧拉系统证明相关 Bloch–Kato Selmer 群消没。</li>
+          <li><strong>用“抽屉原理”躲开坏指标：</strong> 沿着 Iwasawa 分圆塔往上走时，仍有个别极少数“例外指标 $j$”的界比较粗糙（$j$ 出现在指数上，不能太大）。作者利用引理 5.5 巧妙挑选区间 $[Y, Y^2]$，把所有例外指标都挤到极小的幂次 $j \le x^\eta$ 以下，让这些坏情况彻底无害化。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band: Section 6 Climax (m ≈ √x) -->
+  <section class="band col-12">
+    <div class="grid" style="padding:0;">
+      <div class="col-7-left measure">
+        <h2>大结局：为什么临界线偏偏落在 $\frac{1}{2}$？</h2>
+        <p>经过第 4 节的几何称重和第 5 节的分母清点，所有误差最终汇总到第 6 节。把不等式两边同时除以目标函数 $\mathcal{G}_\psi(x)$ 前面的系数后，决定最终上界的只剩下两个彼此较劲的主导误差项（忽略任意小的 $x^\varepsilon$ 因子）：</p>
+        <p>第一项的量级是 $\frac{x}{m}$——你做的 Theta 提升次数 $m$ 越多，有限素数的信号被放大得越厉害，这项误差就越小；第二项的量级是 $m$——提升次数越多，自守空间维数和几何代价膨胀得越厉害，这项误差就越大。</p>
+        <p>要想让两项之和最小，唯一的最佳策略就是让 $\frac{x}{m} = m$，也就是取提升次数 $m \asymp \sqrt{x}$。此时两个竞争误差恰好同时停在 $x^{1/2}$ 的量级！只要在足够大的区间 $[Y, Y^{3/2}]$ 上同步选好数域、权和复位，就能得到 $\mathcal{G}_\psi(x) \le x^{1/2+\eta}$，进而由第 2 节锁定所有零点都在 $\operatorname{Re}(s) = \frac{1}{2}$ 上。</p>
+      </div>
+      <div class="col-5-right">
+        <div class="emphasis-block">
+          <div class="giant-num">$$m \asymp \sqrt{x}$$</div>
+          <p class="num-caption">全篇最关键的参数平衡点：Theta 提升次数 $m$ 既不能太小（否则 $\frac{x}{m}$ 太大），也不能太大（否则 $m$ 本身太大），折中点恰好解释了为什么临界线指数是 $\frac{1}{2}$。</p>
+        </div>
+      </div>
+
+      <figure class="col-12" style="margin-top:44px;">
+        <div class="fig-title">取 Theta 提升次数 $m \asymp \sqrt{x}$ 时，$\frac{x}{m}$ 与 $m$ 两项主误差恰好在 $\sqrt{x}$ 处平衡</div>
+        <svg viewBox="0 0 680 370" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .ax { stroke: #94A3B8; stroke-width: 1.25; fill: none; }
+            .grid-h { stroke: #E2E5EA; stroke-width: 1; stroke-dasharray: 2 4; fill: none; }
+            .c-xm { stroke: #2563EB; stroke-width: 2.5; fill: none; }
+            .c-m { stroke: #0D9488; stroke-width: 2.5; fill: none; }
+            .c-tot { stroke: #111315; stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+            .c-sub-v { font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif; font-size: 13px; fill: #525866; }
+          </style>
+          <!-- Horizontal gridlines -->
+          <line class="grid-h" x1="88" y1="60" x2="620" y2="60"/>
+          <line class="grid-h" x1="88" y1="130" x2="620" y2="130"/>
+          <line class="grid-h" x1="88" y1="200" x2="620" y2="200"/>
+          <line class="grid-h" x1="88" y1="270" x2="620" y2="270"/>
+
+          <!-- Axes -->
+          <polyline class="ax" points="88,40 88,290 630,290"/>
+
+          <!-- Vertical guide at m = sqrt(x) (x=354) -->
+          <line x1="354" y1="50" x2="354" y2="290" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+
+          <!-- Curves -->
+          <path class="c-xm" d="M 130 56 Q 220 130 354 200 T 605 272"/>
+          <path class="c-m" d="M 130 268 L 354 200 L 590 74"/>
+          <path class="c-tot" d="M 145 50 Q 250 155 354 155 T 575 62"/>
+
+          <!-- Balance point dots -->
+          <circle cx="354" cy="200" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="354" cy="155" r="5" fill="#111315" stroke="#FFFFFF" stroke-width="2"/>
+
+          <!-- KaTeX-rendered foreignObject labels -->
+          <foreignObject x="155" y="52" width="230" height="32">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="fo-lbl" style="color:#1E3A8A;">$x/m$（放大整除性后下降）</div>
+          </foreignObject>
+
+          <foreignObject x="455" y="88" width="190" height="32">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="fo-lbl" style="color:#115E59;">$m$（空间膨胀代价）</div>
+          </foreignObject>
+
+          <foreignObject x="254" y="116" width="200" height="32">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="fo-lbl" style="color:#111315; text-align:center;">总误差最低点 $\sim 2\sqrt{x}$</div>
+          </foreignObject>
+
+          <!-- Y-axis tick -->
+          <foreignObject x="32" y="186" width="48" height="28">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="fo-tick" style="text-align:right;">$\sqrt{x}$</div>
+          </foreignObject>
+
+          <!-- X-axis ticks & labels -->
+          <foreignObject x="294" y="296" width="120" height="28">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="fo-tick" style="text-align:center;">$m = \sqrt{x}$</div>
+          </foreignObject>
+
+          <foreignObject x="110" y="296" width="120" height="28">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="fo-sub" style="text-align:center;">提升次数过少</div>
+          </foreignObject>
+
+          <foreignObject x="470" y="296" width="120" height="28">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="fo-sub" style="text-align:center;">提升次数过多</div>
+          </foreignObject>
+
+          <foreignObject x="154" y="330" width="400" height="30">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="fo-sub" style="text-align:center;">Theta 提升次数 $m$（示意图，忽略 $x^\varepsilon$ 小因子）</div>
+          </foreignObject>
+
+          <text class="c-sub-v" x="32" y="165" text-anchor="middle" transform="rotate(-90 32 165)">误差项量级</text>
+        </svg>
+        <figcaption>图 2：第 6.1 节引理 6.1 的核心权衡。两条主误差曲线在 $m = \sqrt{x}$ 处交会，决定了广义黎曼猜想所需的 $\frac{1}{2}$ 临界指数。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Pull Quote -->
+  <section class="col-12 sec">
+    <blockquote class="pull">
+      “The ideas used in modern mathematical proofs inevitably come from people, and I think that sharing them carries obligations to those people… I hope we will continue to remember and celebrate the people whose ideas have allowed the rest of us to see a little further.”
+      <span style="display:block; margin-top:16px; font-family:var(--sans); font-style:normal; font-size:clamp(17px, 1.8vw, 21px); line-height:1.6; color:var(--ink2);">“现代数学证明中所使用的思想必然来自具体的人，我认为分享这些思想对那些人负有义务……我希望我们将继续记住并赞颂那些以其思想让我们其余人得以看得更远一点的人。”</span>
+      <cite>—— Robin Zhang，2026 年 11 月 22 日，引自报告第 0 节（第 1–2 页）</cite>
+    </blockquote>
+  </section>
+
+  <!-- Cheat Sheet Table & Caveat -->
+  <section class="col-12 sec sec-rule">
+    <div class="measure">
+      <h2>全篇六章速查地图与阅读提醒</h2>
+      <p>如果你打算把这份报告当作后续深入研读的索引，下面这张对照表总结了每一章试图解决的问题与直观比喻。最后也需留意作者本人的提醒：由于人类无法在两天内逐行核对 1,700 万行 Lean 代码，这份文档是借助 AI 推断出的人类可读脉络，重在呈现结构与历史渊源，而非逐字严谨翻译。</p>
+    </div>
+
+    <div class="col-12">
+      <table>
+        <thead>
+          <tr>
+            <th>章节</th>
+            <th>它要解决什么问题？</th>
+            <th>大白话比喻</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第 1 节：数学概览</td>
+            <td>提出目标（Conjecture 1.1）与核心分析上界（Prop. 1.2）</td>
+            <td>先画好整座大楼的施工总图与各模块接口</td>
+          </tr>
+          <tr>
+            <td>第 2 节：探测零点</td>
+            <td>如何仅凭孤立区间上的单侧上界排除临界线外零点</td>
+            <td>用高阶导数做“聚光灯”，把积分锁进单区间抓矛盾</td>
+          </tr>
+          <tr>
+            <td>第 3 节：恢复素数幂和</td>
+            <td>把分析目标 $\mathcal{G}_\psi(x)$ 转化为代数数的素数整除性</td>
+            <td>用特征正交性当“筛子”，把素数条件写进周期里</td>
+          </tr>
+          <tr>
+            <td>第 4 节：自守周期界</td>
+            <td>放大有限赋值并称出几何体积，使主项相互抵消</td>
+            <td>连盖 $m$ 次印章放大信号，再用几何天平称重</td>
+          </tr>
+          <tr>
+            <td>第 5 节：控制分母</td>
+            <td>压住投影到 Hecke 特征空间时产生的分数分母</td>
+            <td>用上同调与抽屉原理，收拾切蛋糕时掉的整数碎屑</td>
+          </tr>
+          <tr>
+            <td>第 6 节：参数平衡</td>
+            <td>协同选取域、权与提升次数 $m$ 得到指数 $\frac{1}{2}$</td>
+            <td>让 $\frac{x}{m}$ 与 $m$ 在 $\sqrt{x}$ 处打平，收官完成证明</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
