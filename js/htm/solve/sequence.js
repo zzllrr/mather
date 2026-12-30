@@ -127,16 +127,13 @@ solve['sequence']=function(inputValue, uriA){
 					kwd.push(U[i])
 				}
 			}
-			if(B.length==1){
-				fq=100
-			}
 			var kl=kwd.length,kwdfq=(kl*100/vAn).toFixed(2), cntkwd=cnt*kl, cntkwdfq=(cntkwd*100/n0).toFixed(2);
 			s+='<tr><td>'+cnt+'</td>'+
 					'<td><meter min=0 max=100 value='+cntkwdfq+' title="'+cntkwd+'/'+n0+'=\n'+cntkwdfq+'%" /></td>'+
 					'<td><textarea>'+kwd.join('\n')+'</textarea></td>'+
 					'<td><meter min=0 max=100 value='+kwdfq+' title="'+kl+'/'+vAn+'=\n'+kwdfq+'%" />'+kl+'</td>'+
 
-					'<td><meter min=0 max=100 value='+fq+' title="'+(B.length==1?'':cnt+'/'+n0+'=\n')+fq+'%" /></td>'+
+					'<td><meter min=0 max=100 value='+fq+' title="'+cnt+'/'+n0+'=\n'+fq+'%" /></td>'+
 					'</tr>'
 		}
 		if(B.length>1){
