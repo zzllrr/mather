@@ -6,9 +6,9 @@
 
 小乐数学，一款基于web网页的覆盖数学全部学科的数学开源软件。
  
-For global users国际用户请访问 <https://zzllrr.github.io/mather/>
+请访问 <https://zzllrr.github.io/mather/>
 
-For Chinese users国内用户请访问 <http://zzllrr.gitee.io/mather/>
+# 如今AI已经很强大，你完全可以AI重构一个更先进的版本（当然也必须是开箱即用，可本地离线运行，解数学题、玩数学不必每次都要联网烧token）
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](https://mit-license.org/) [![Donate](https://img.shields.io/badge/donate-Paypal-green)](https://www.paypal.me/zzllrr/8)
 
@@ -42,7 +42,6 @@ Compact, portable, powerful, customizable 软件体积小巧便携，但功能�
 ## How to Use 使用方法
 ### 1. Online 直接在线使用
 访问网址 <https://zzllrr.github.io/mather/>
-或 <http://zzllrr.gitee.io/mather/>
 
 ### 2. Offline 离线使用
 1. 下载安装包源文件
@@ -51,23 +50,23 @@ Compact, portable, powerful, customizable 软件体积小巧便携，但功能�
 
 |Filename文件名|Application用途|Entrance入口|
 |:--:|:--:|:--:|
-|index.html|Homepage首页|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/index.html) [Local本地](/index.html) [Online在线](https://zzllrr.github.io/mather/index.html)|
-|editor.html|Editor编辑器|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/editor.html) [Local本地](/editor.html) [Online在线](https://zzllrr.github.io/mather/editor.html)|
-|doodle.html|Doodle涂鸦|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/doodle.html) [Local本地](/doodle.html) [Online在线](https://zzllrr.github.io/mather/doodle.html)|
-|document.html|Document文档|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/document.html) [Local本地](/document.html) [Online在线](https://zzllrr.github.io/mather/document.html)|
-|slide.html|Slide幻灯片|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/slide.html) [Local本地](/slide.html) [Online在线](https://zzllrr.github.io/mather/slide.html)|
-|speech.html|Speech语音|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/speech.html) [Local本地](/speech.html) [Online在线](https://zzllrr.github.io/mather/speech.html)|
-|3d.html|3D三维立体|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/3d.html) [Local本地](/3d.html) [Online在线](https://zzllrr.github.io/mather/3d.html)|
-|vr.html|VR虚拟现实|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/vr.html) [Local本地](/vr.html) [Online在线](https://zzllrr.github.io/mather/vr.html)|
-|ar.html|AR增强现实|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/ar.html) [Local本地](/ar.html) [Online在线](https://zzllrr.github.io/mather/ar.html)|
-|wiki.html|Wiki百科|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/wiki.html) [Local本地](/wiki.html) [Online在线](https://zzllrr.github.io/mather/wiki.html)|
-|teaching.html|Teaching教学|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/editeaching.html) [Local本地](/teaching.html) [Online在线](https://zzllrr.github.io/mather/teaching.html)|
-|academic.html|Academic学术|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/academic.html) [Local本地](/academic.html) [Online在线](https://zzllrr.github.io/mather/academic.html)|
-|technology.html|Technology技术|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/technology.html) [Local本地](/technology.html) [Online在线](https://zzllrr.github.io/mather/technology.html)|
-|science.html|Science科学|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/science.html) [Local本地](/science.html) [Online在线](https://zzllrr.github.io/mather/science.html)|
-|culture.html|Culture文化|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/culture.html) [Local本地](/culture.html) [Online在线](https://zzllrr.github.io/mather/culture.html)|
-|about.html|About关于|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/about.html) [Local本地](/about.html) [Online在线](https://zzllrr.github.io/mather/about.html)|
-|api.html|API接口|[For Chinese Users国内用户](https://zzllrr.gitee.io/mather/api.html) [Local本地](/api.html) [Online在线](https://zzllrr.github.io/mather/api.html)|
+|index.html|Homepage首页|[Local本地](/index.html) [Online在线](https://zzllrr.github.io/mather/index.html)|
+|editor.html|Editor编辑器|[Local本地](/editor.html) [Online在线](https://zzllrr.github.io/mather/editor.html)|
+|doodle.html|Doodle涂鸦|[Local本地](/doodle.html) [Online在线](https://zzllrr.github.io/mather/doodle.html)|
+|document.html|Document文档|[Local本地](/document.html) [Online在线](https://zzllrr.github.io/mather/document.html)|
+|slide.html|Slide幻灯片|[Local本地](/slide.html) [Online在线](https://zzllrr.github.io/mather/slide.html)|
+|speech.html|Speech语音|[Local本地](/speech.html) [Online在线](https://zzllrr.github.io/mather/speech.html)|
+|3d.html|3D三维立体|[Local本地](/3d.html) [Online在线](https://zzllrr.github.io/mather/3d.html)|
+|vr.html|VR虚拟现实|[Local本地](/vr.html) [Online在线](https://zzllrr.github.io/mather/vr.html)|
+|ar.html|AR增强现实|[Local本地](/ar.html) [Online在线](https://zzllrr.github.io/mather/ar.html)|
+|wiki.html|Wiki百科|[Local本地](/wiki.html) [Online在线](https://zzllrr.github.io/mather/wiki.html)|
+|teaching.html|Teaching教学|[Local本地](/teaching.html) [Online在线](https://zzllrr.github.io/mather/teaching.html)|
+|academic.html|Academic学术|[Local本地](/academic.html) [Online在线](https://zzllrr.github.io/mather/academic.html)|
+|technology.html|Technology技术|[Local本地](/technology.html) [Online在线](https://zzllrr.github.io/mather/technology.html)|
+|science.html|Science科学|[Local本地](/science.html) [Online在线](https://zzllrr.github.io/mather/science.html)|
+|culture.html|Culture文化|[Local本地](/culture.html) [Online在线](https://zzllrr.github.io/mather/culture.html)|
+|about.html|About关于|[Local本地](/about.html) [Online在线](https://zzllrr.github.io/mather/about.html)|
+|api.html|API接口|[Local本地](/api.html) [Online在线](https://zzllrr.github.io/mather/api.html)|
 
 
 ## Function 功能模块
@@ -236,12 +235,6 @@ eg. Solving Determinant 例如：求解矩阵行列式
 
 * 小乐数学GitHub地址
 https://github.com/zzllrr/mather
-
-* zzllrr Imager Geek 小乐图客ZIG
-https://chrome.google.com/webstore/detail/gfjhimhkjmipphnaminnnnjpnlneeplk?hl=zh_cn
-
-* zzllrr RSS Reader 小乐阅读ZRR
-https://chrome.google.com/webstore/detail/aphanomkkjgledipighdfjnilhfenpam?hl=zh_cn
 
 * Contact 联系小乐邮箱：zzllrr@gmail.com
 
